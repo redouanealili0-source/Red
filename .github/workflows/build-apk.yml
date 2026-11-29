@@ -7,7 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: unzip Block_Lens_v05_Android_Source.zip
+      - run: unzip Block_Lens_v07_Android_Source.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -18,11 +18,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - run: cd BlockLens_v05 && bash tests/run-tests.sh
+      - run: cd BlockLens_v07 && bash tests/run-tests.sh
 
-      - run: cd BlockLens_v05 && gradle :app:assembleDebug
+      - run: cd BlockLens_v07 && gradle :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Block-Lens-APK
-          path: BlockLens_v05/app/build/outputs/apk/debug/app-debug.apk
+          name: Block-Lens-v07-APK
+          path: BlockLens_v07/app/build/outputs/apk/debug/app-debug.apk
